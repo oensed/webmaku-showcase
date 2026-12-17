@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Webmaku by oensed</title>
+  <style>
+    body {
+      margin: 0;
+      background: #111;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: white;
+      font-family: sans-serif;
+    }
+
+    canvas {
+      border: 2px solid #555;
+      background: #000;
+    }
+
+    .info {
+      width: 300px;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+
+    .main {
+      display: flex;
+      gap: 100px;
+    }
+
+    h1 {
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="main">
+    <div class="canvas"><canvas id="game" width="768" height="896"></canvas></div>
+    <div class="info">
+      <h1>--Webmaku--</h1>
+      <hr>
+      <b>
+        <p id="graze">Graze: 0</p>
+        <p id="boss">Boss: 0/5</p>
+        <p id="score">score: 0 (boss*1000+graze*10)</p>
+      </b>
+      <hr>
+      <h3>Controls</h3>
+      <p>Z - Shoot</p>
+      <p>Shift - Focus</p>
+      <p>Arrows - Movement</p>
+    </div>
+  </div>
+  <script src="config.js"></script>
+  <script src="engine.js"></script>
+</body>
+
+</html>
