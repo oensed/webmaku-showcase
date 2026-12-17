@@ -7,10 +7,17 @@
   ctx.imageSmoothingEnabled = false;
   const playerImg = cfg.visuals.playerSprite ? new Image() : null;
   if (playerImg) playerImg.src = cfg.visuals.playerSprite;
-  const bossImg = cfg.visuals.bossSprite ? new Image() : null;
-  if (bossImg) bossImg.src = cfg.visuals.bossSprite;
+  let bossImg = null;
+  let currentBossSprite = null;
+  function updateBossSprite(src) {
+    if (src === currentBossSprite) return;
+    currentBossSprite = src;
+    bossImg = src ? new Image() : null;
+    if (bossImg) bossImg.src = src;
+  }
+  updateBossSprite(cfg.visuals.bossSprite);
   const state = {
-    bossKilled: 0,
+    bossKilled: 4,
     score: 0,
     graze: 0,
     gameOver: false,
@@ -220,6 +227,7 @@
   const colorBatches = new Map();
 
   function draw() {
+    updateBossSprite(cfg.visuals.bossSprite);
     ctx.drawImage(bgCanvas, 0, 0);
 
     if (state.gameOver || state.victory) {

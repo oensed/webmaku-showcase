@@ -15,7 +15,7 @@ const WebmakuConfig = {
         focusSpeed: 2.5,
         shootCooldown: 4,
         bulletSpeed: 12,
-        bulletDamage: 5
+        bulletDamage: 3
     },
 
     boss: {
@@ -27,7 +27,7 @@ const WebmakuConfig = {
         phasesToWin: 5,
         killScore: 1000,
         grazeScore: 10,
-        name: 'bossname'
+        name: 'Hitogui Tako'
     },
 
     visuals: {
@@ -41,39 +41,82 @@ const WebmakuConfig = {
         bossColor: '#ff0000',
         hpBarBg: 'rgba(255, 255, 255, 0.2)',
         hpBarFill: '#ff4466',
-        bossSprite: 'boss.png',
+        bossSprite: 'tako.gif',
         playerSprite: 'player.png',
     },
 
     // attack patterns
     updatePatterns(api) {
         const { frame, phase, bx, by, px, py, spawn } = api;
+        // boss 1
 
-        // 1. spiral
-        if (phase >= 2 && frame % 4 === 0) {
-            for (let i = 0; i < phase; i++) {
-                const angle = (frame * 0.04) + (i * (Math.PI * 2 / phase));
+        if (phase >= 0 && phase < 2 && frame % 50 === 0) {
+            let count = 5;
+            count = count + phase * 3;
+            for (let i = 0; i < count; i++) {
+                const angle = (count * 0.04) + (i * (Math.PI * 2 / count));
                 spawn(bx, by, angle, 3.5, 10, '#ff00dd');
             }
-        }
-
-        // 2. aim
-        if (phase >= 1 && frame % 60 === 0) {
-            const aimAngle = Math.atan2(py - by, px - bx);
-            const count = 5;
-            const spread = 0.15;
-            const half = Math.floor(count / 2);
-            for (let i = -half; i <= half; i++) {
-                spawn(bx, by, aimAngle + i * spread, 5.0, 12, '#00e1ff');
-            }
-        }
-
-        // 3. ring
-        if (frame % 90 === 0) {
-            const bulletsInRing = 24;
+            var bulletsInRing = 10;
+            bulletsInRing = bulletsInRing + phase * 2;
             for (let i = 0; i < bulletsInRing; i++) {
                 const angle = (i * (Math.PI * 2 / bulletsInRing)) + (frame * 0.01);
                 spawn(bx, by, angle, 3.0, 10, '#cfcc00');
+            }
+        }
+
+        // boss 2
+        if (phase === 2 || phase === 3) {
+            WebmakuConfig.boss.name = 'Karuto shinja';
+            WebmakuConfig.visuals.bossSprite = 'karuto.png';
+            if (frame % 50 === 0) {
+                const aimAngle = Math.atan2(py - by, px - bx);
+                const spread = 0.15;
+                let count = 5;
+                count = count + phase * 3;
+                const half = Math.floor(count / 2);
+                for (let i = -half; i <= half; i++) {
+                    spawn(bx, by, aimAngle + i * spread, 5.0, 12, '#ff0000');
+                }
+                count = count + phase * 3;
+                for (let i = 0; i < count; i++) {
+                    const angle = (count * 0.04) + (i * (Math.PI * 2 / count));
+                    spawn(bx, by, angle, 3.5, 10, '#ff4800');
+                }
+                var bulletsInRing = 10;
+                bulletsInRing = bulletsInRing + phase * 2;
+                for (let i = 0; i < bulletsInRing; i++) {
+                    const angle = (i * (Math.PI * 2 / bulletsInRing)) + (frame * 0.01);
+                    spawn(bx, by, angle, 3.0, 10, '#cf6e00');
+                }
+            }
+        }
+
+
+        //extra stage
+
+        if (phase === 5) {
+            WebmakuConfig.boss.name = "Tenjō no zugaikotsu (widow's engagement ring)";
+            WebmakuConfig.visuals.bossSprite = 'tnz2.png';
+            WebmakuConfig.boss.maxHp = 1500;
+            if (frame % 15 === 0) {
+                const count = 80;
+                for (let i = 0; i < count; i++) {
+                    const angle = (frame * 0.01) + (i * (Math.PI * 2 / count));
+                    spawn(bx, by, angle, 3.5, 10, '#ffffff');
+                }
+            }
+        }
+
+        if (phase === 4) {
+            WebmakuConfig.boss.name = "Tenjō no zugaikotsu (spellcard: Spiral of the dead)";
+            WebmakuConfig.visuals.bossSprite = 'tnz1.png';
+            const count = 8;
+            if (frame % 2 === 0) {
+                for (let i = 0; i < count; i++) {
+                    const angle = (frame * 0.04) + (i * (Math.PI * 2 / count));
+                    spawn(bx, by, angle, 3.5, 10, '#ffffff');
+                }
             }
         }
     }
