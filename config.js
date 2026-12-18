@@ -1,3 +1,5 @@
+let start5stage = true;
+
 const WebmakuConfig = {
     engine: {
         targetFps: 60,
@@ -94,8 +96,14 @@ const WebmakuConfig = {
 
 
         //extra stage
+        if (phase === 5 && start5stage === true) {
+            setTimeout(() => {
+                start5stage = false;
+            }, 1500);
+        }
 
-        if (phase === 5) {
+
+        if (phase === 5 && start5stage === false) {
             WebmakuConfig.boss.name = "Tenjō no zugaikotsu (widow's engagement ring)";
             WebmakuConfig.visuals.bossSprite = 'tnz2.png';
             WebmakuConfig.boss.maxHp = 1500;
@@ -107,6 +115,8 @@ const WebmakuConfig = {
                 }
             }
         }
+
+
 
         if (phase === 4) {
             WebmakuConfig.boss.name = "Tenjō no zugaikotsu (spellcard: Spiral of the dead)";

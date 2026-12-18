@@ -17,7 +17,7 @@
   }
   updateBossSprite(cfg.visuals.bossSprite);
   const state = {
-    bossKilled: 4,
+    bossKilled: 0,
     score: 0,
     graze: 0,
     gameOver: false,
