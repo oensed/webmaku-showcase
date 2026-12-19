@@ -187,6 +187,7 @@
       }
     }
 
+
     const pHitX = player.x - player.halfHitbox;
     const pHitY = player.y - player.halfHitbox;
     const pHitSize = cfg.player.hitboxSize;

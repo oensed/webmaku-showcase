@@ -1,5 +1,3 @@
-let start5stage = true;
-
 const WebmakuConfig = {
     engine: {
         targetFps: 60,
@@ -52,7 +50,7 @@ const WebmakuConfig = {
         const { frame, phase, bx, by, px, py, spawn } = api;
         // boss 1
 
-        if (phase >= 0 && phase < 2 && frame % 50 === 0) {
+        if (phase === 0 && frame % 50 === 0) {
             let count = 5;
             count = count + phase * 3;
             for (let i = 0; i < count; i++) {
@@ -68,7 +66,7 @@ const WebmakuConfig = {
         }
 
         // boss 2
-        if (phase === 2 || phase === 3) {
+        if (phase === 1 || phase === 2) {
             WebmakuConfig.boss.name = 'Karuto shinja';
             WebmakuConfig.visuals.bossSprite = 'karuto.png';
             if (frame % 50 === 0) {
@@ -95,15 +93,20 @@ const WebmakuConfig = {
         }
 
 
-        //extra stage
-        if (phase === 5 && start5stage === true) {
-            setTimeout(() => {
-                start5stage = false;
-            }, 1500);
+        if (phase === 3) {
+            WebmakuConfig.boss.name = "Tenjō no zugaikotsu (spellcard: Spiral of the dead)";
+            WebmakuConfig.visuals.bossSprite = 'tnz1.png';
+            const count = 8;
+            if (frame % 2 === 0) {
+                for (let i = 0; i < count; i++) {
+                    const angle = (frame * 0.04) + (i * (Math.PI * 2 / count));
+                    spawn(bx, by, angle, 3.5, 10, '#ffffff');
+                }
+            }
         }
 
 
-        if (phase === 5 && start5stage === false) {
+        if (phase === 4) {
             WebmakuConfig.boss.name = "Tenjō no zugaikotsu (widow's engagement ring)";
             WebmakuConfig.visuals.bossSprite = 'tnz2.png';
             WebmakuConfig.boss.maxHp = 1500;
@@ -116,16 +119,30 @@ const WebmakuConfig = {
             }
         }
 
-
-
-        if (phase === 4) {
-            WebmakuConfig.boss.name = "Tenjō no zugaikotsu (spellcard: Spiral of the dead)";
-            WebmakuConfig.visuals.bossSprite = 'tnz1.png';
-            const count = 8;
-            if (frame % 2 === 0) {
+        if (phase === 5) {
+            WebmakuConfig.boss.name = "Tenjō no zugaikotsu (spellcard: final chaos.)";
+            WebmakuConfig.visuals.bossSprite = 'tnz3.png';
+            for (let i = 0; i < 2; i++) {
+                const angle = (frame * 0.04) + (i * (Math.PI * 2 / 2));
+                spawn(bx, by, angle, 3.5, 10, '#ffffff');
+            }
+            if (frame % 50 === 0) {
+                const aimAngle = Math.atan2(py - by, px - bx);
+                const spread = 0.1;
+                let count = 21;
+                const half = Math.floor(count / 2);
+                for (let i = -half; i <= half; i++) {
+                    spawn(bx, by, aimAngle + i * spread, 5.0, 12, '#ffffff');
+                }
                 for (let i = 0; i < count; i++) {
-                    const angle = (frame * 0.04) + (i * (Math.PI * 2 / count));
+                    const angle = (count * 0.04) + (i * (Math.PI * 2 / count));
                     spawn(bx, by, angle, 3.5, 10, '#ffffff');
+                }
+                var bulletsInRing = 10;
+                bulletsInRing = bulletsInRing + phase * 2;
+                for (let i = 0; i < bulletsInRing; i++) {
+                    const angle = (i * (Math.PI * 2 / bulletsInRing)) + (frame * 0.01);
+                    spawn(bx, by, angle, 3.0, 10, '#ffffff');
                 }
             }
         }
