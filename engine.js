@@ -187,7 +187,6 @@
       }
     }
 
-
     const pHitX = player.x - player.halfHitbox;
     const pHitY = player.y - player.halfHitbox;
     const pHitSize = cfg.player.hitboxSize;
@@ -250,31 +249,6 @@
     ctx.fillStyle = cfg.visuals.hpBarFill;
     ctx.fillRect(20, 15, (canvas.width - 40) * Math.max(0, boss.hp / boss.maxHp), 6);
 
-    ctx.fillStyle = cfg.visuals.playerBulletColor;
-    for (let i = 0; i < activePlayerCount; i++) {
-      const b = playerPool[i];
-      ctx.fillRect(b.x, b.y, b.w, b.h);
-    }
-
-    colorBatches.clear();
-    for (let i = 0; i < activeEnemyCount; i++) {
-      const b = enemyPool[i];
-      let list = colorBatches.get(b.color);
-      if (!list) {
-        list = [];
-        colorBatches.set(b.color, list);
-      }
-      list.push(b);
-    }
-
-    for (const [color, list] of colorBatches) {
-      ctx.fillStyle = color;
-      for (let i = 0; i < list.length; i++) {
-        const b = list[i];
-        ctx.fillRect(b.x, b.y, b.w, b.h);
-      }
-    }
-
     ctx.beginPath();
 
     const hoverY = Math.sin(state.frame * 0.05) * 4;
@@ -308,6 +282,31 @@
       ctx.beginPath();
       ctx.arc(player.x, player.y, cfg.player.hitboxSize / 1.5 - ctx.lineWidth, 0, 2 * Math.PI);
       ctx.fill();
+    }
+
+    ctx.fillStyle = cfg.visuals.playerBulletColor;
+    for (let i = 0; i < activePlayerCount; i++) {
+      const b = playerPool[i];
+      ctx.fillRect(b.x, b.y, b.w, b.h);
+    }
+
+    colorBatches.clear();
+    for (let i = 0; i < activeEnemyCount; i++) {
+      const b = enemyPool[i];
+      let list = colorBatches.get(b.color);
+      if (!list) {
+        list = [];
+        colorBatches.set(b.color, list);
+      }
+      list.push(b);
+    }
+
+    for (const [color, list] of colorBatches) {
+      ctx.fillStyle = color;
+      for (let i = 0; i < list.length; i++) {
+        const b = list[i];
+        ctx.fillRect(b.x, b.y, b.w, b.h);
+      }
     }
   }
 
